@@ -18,10 +18,10 @@
 <header>
 <div class="brand"><div class="miniIcon">✝</div><div>StreamWorship<small>LIVE STUDIO</small></div></div>
 <div class="ndi">● NDI<small id="ndiStatus">Cameras Offline</small></div>
-<div class="service"><b>Sunday Service, Main Sanctuary⌄</b><small id="streamStats">1080p60 • 0 Mbps • 00:00:00</small></div>
+<div class="service"><b><span class="serviceName">Sunday Service</span>, <span class="churchName">Main Sanctuary</span>⌄</b><small>1080p60 • 0 Mbps • <span id="clock">00:00:00</span></small></div>
 <div>Streaming to: <button>Facebook</button><button>YouTube</button><button>TikTok</button></div>
-<div>Live Captions <button id="ccBtn" onclick="toggleCaptions()">ON</button> 🔔 ?</div>
-<div class="admin">Grace Media<small>Admin</small></div>
+<div>Live Captions <button onclick="toggleCaptions()">ON</button> 🔔 ?</div>
+<div class="admin"><span id="adminName">Grace Media</span><small>Admin</small></div>
 </header>
 
 <main>
@@ -33,30 +33,27 @@
 <div class="source" onclick="selectSource('CAM 4 Phone',this)"><div class="thumb cam4">📱</div><b>CAM 4</b> Phone</div>
 <div class="source lyricsSource" onclick="showLyrics()"><h3>Amazing Grace</h3><p>How sweet the sound<br>That saved a wretch like me</p><b>🎵 LYRICS</b></div>
 <div class="outputs"><h3>Outputs</h3>
-<p>🔵 Facebook • 1080p <span>●</span></p>
-<p>🔴 YouTube • 1080p <span>●</span></p>
-<p>⚫ TikTok • 720p <span>●</span></p>
+<p>🔵 Facebook • 1080p <span>●</span></p><p>🔴 YouTube • 1080p <span>●</span></p><p>⚫ TikTok • 720p <span>●</span></p>
 <a>View Analytics ›</a></div>
 </aside>
 
 <section class="center">
-<div class="programBar"><span id="liveBadge">● LIVE NOW</span><b id="programName">CAM 1, Pastor</b><span>GRACE CHAPEL &nbsp; 1920 x 1080 ⛶</span></div>
+<div class="programBar"><span id="liveBadge">● LIVE NOW</span><b id="programName">CAM 1, Pastor</b><span><span class="churchName">GRACE CHAPEL</span> &nbsp; 1920 x 1080 ⛶</span></div>
 <div id="program">
 <video id="camVideo" autoplay playsinline muted></video>
 <div id="noCam">
-<div class="noCamIcon">📹</div>
-<h2>No Camera Connected</h2>
+<div class="noCamIcon">📹</div><h2>No Camera Connected</h2>
 <p>Connect a camera to start your stream<br>Select a source from the left panel or connect via HDMI / NDI / RTMP</p>
 <button class="primary" onclick="startCam()">🔗 Connect Camera</button>
 <button onclick="addSource()">+ Add Source</button>
 <button onclick="deviceSetup()">⚙ Device Setup</button>
 </div>
-<div id="slideText"></div>
+<div id="slideText"><h2>Welcome to <span class="churchName">Stream Worship</span></h2><p><span class="serviceName">Sunday Service</span></p></div>
 <div id="lowerThird"></div>
 <div id="caption">And so we come together today, not by chance, but by the grace of God. <b>CC EN</b></div>
-<div class="ticker">✝ Welcome to Grace Chapel • Sunday Service • Share the stream • God bless you all</div>
+<div class="ticker">✝ Welcome to <span class="churchName">Grace Chapel</span> • <span class="serviceName">Sunday Service</span> • Share the stream • God bless you all</div>
 </div>
-<div class="programFoot"><span>● PROGRAM</span><b id="programFootName">CAM 1, Pastor</b><span>1080p60</span><span id="clock">00:00:00</span></div>
+<div class="programFoot"><span>● PROGRAM</span><b id="programFootName">CAM 1, Pastor</b><span>1080p60</span></div>
 
 <div class="bottom">
 <div class="mixer"><h3>AUDIO MIXER</h3><div class="channels">
@@ -67,8 +64,7 @@
 <label>MASTER<input type="range" value="80"><small>-5.1 dB S</small></label>
 </div></div>
 <div class="transition"><h3>TRANSITION</h3>
-<button onclick="setTransition('Cut')">⚡ CUT</button>
-<button class="primary" onclick="setTransition('Fade')">FADE</button>
+<button onclick="setTransition('Cut')">⚡ CUT</button><button class="primary" onclick="setTransition('Fade')">FADE</button>
 <p>0.5s <input type="range" value="50"></p><small id="nextScene">Next: CAM 2 Choir</small></div>
 <button id="liveBtn" onclick="goLive()">((•)) GO LIVE<small id="liveTime">ON AIR 00:00:00</small></button>
 <button id="recordBtn" onclick="record()">⏺ RECORD<small id="recordTime">00:00:00 • MP4</small></button>
@@ -78,8 +74,16 @@
 
 <aside class="right">
 <h3>YOUR PROFILES</h3>
-<div class="profile">🔵 <b>Facebook Profile Name</b><small>Grace Chapel • Live</small></div>
-<div class="profile">🟢 <b>WhatsApp Profile Name</b><small>Grace Chapel • Live</small></div>
+<div class="profile">🔵 <b id="fbNameShow">Facebook Profile Name</b><small><span class="churchName">Grace Chapel</span> • Live</small></div>
+<input id="fbName" placeholder="Your Facebook profile name, e.g. NGCOAN">
+<input id="churchInput" placeholder="Church / page name, e.g. NGCOAN">
+<input id="serviceInput" placeholder="Service name, e.g. Sunday Service">
+<button class="primary" onclick="saveFacebook()">Connect Facebook Account</button>
+
+<div class="profile">🟢 <b id="waNameShow">WhatsApp Profile Name</b><small><span class="churchName">Grace Chapel</span> • Live</small></div>
+<input id="waName" placeholder="Your WhatsApp profile name">
+<button class="primary" onclick="saveWhatsApp()">Connect WhatsApp Account</button>
+
 <p><b>People Joined Live: 128 viewers</b></p>
 <h3>COMMENT SECTION <span>● Live</span></h3>
 <div id="comments">
@@ -95,7 +99,7 @@
 <h4>EFFECTS</h4><button onclick="setEffect('Glow')">Glow</button><button onclick="setEffect('Particles')">Particles</button><button onclick="setEffect('Light Rays')">Light Rays</button><button onclick="setEffect('Confetti')">Confetti</button>
 <h4>TRANSITIONS</h4><button onclick="setTransition('Fade')">✓ Fade</button><button onclick="setTransition('Cut')">Cut</button><button onclick="setTransition('Slide')">Slide</button>
 <h4>FILTERS</h4><button onclick="setFilter('none')">Original</button><button onclick="setFilter('sepia(.6)')">Warm</button><button onclick="setFilter('saturate(2)')">Vivid</button><button onclick="setFilter('grayscale(1)')">Mono</button>
-<h4>LOWER THIRD</h4><input id="lowerText" placeholder="Pastor David Mwangi"><button onclick="showLower()">Show</button><button onclick="hideLower()">Hide</button>
+<h4>LOWER THIRD</h4><input id="lowerText" placeholder="Pastor name"><button onclick="showLower()">Show</button><button onclick="hideLower()">Hide</button>
 <h4>LYRICS / BIBLE</h4>
 <textarea id="words" placeholder="Song words, use --- next slide"></textarea>
 <button class="primary" onclick="makeSlides()">Make Slides</button><button onclick="moveSlide(-1)">◀</button><button onclick="moveSlide(1)">▶</button>
@@ -104,7 +108,7 @@
 </div>
 </aside>
 </main>
-<div class="liveTicker"><b>LIVE TICKER</b> Today • Sunday Service • Welcome • Located in Lusaka <span>Lower Third: ON</span></div>
+<div class="liveTicker"><b>LIVE TICKER</b> Today • <span class="serviceName">Sunday Service</span> • Welcome to <span class="churchName">Grace Chapel</span> • Located in Lusaka <span>Lower Third: ON</span></div>
 </section>
 <script src="app.js"></script>
 </body></html>
