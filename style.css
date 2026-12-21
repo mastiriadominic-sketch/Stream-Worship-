@@ -1,0 +1,9 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:white;background:radial-gradient(circle at 20% 80%,#00c2a8,transparent 35%),radial-gradient(circle at 85% 90%,#7b2cff,transparent 40%),linear-gradient(135deg,#050018,#12002f 55%,#001b3a);min-height:100vh}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative}
+.icon{width:128px;height:128px;display:grid;place-items:center;font-size:72px;border:3px solid #19e3d2;border-radius:30px;background:linear-gradient(135deg,#003b4d,#2b0066);box-shadow:0 0 35px #7b2cff}
+h1{font-size:clamp(38px,7vw,72px);margin:24px 0 8px}
+p{font-size:clamp(18px,3vw,28px);color:#b9c6ff;margin:0 0 34px}
+button{border:0;border-radius:999px;padding:18px 34px;font-size:18px;font-weight:700;color:white;background:linear-gradient(90deg,#00c2a8,#7b2cff);cursor:pointer;box-shadow:0 10px 30px #0008}
+button:active{transform:scale(.97)}
+@media(max-width:600px){.icon{width:112px;height:112px}button{width:92%;max-width:380px}}
