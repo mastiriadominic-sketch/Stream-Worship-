@@ -1,54 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stream Worship</title>
-<meta name="theme-color" content="#12002f">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="IMG-20261221-WA2182.jpg">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><h1>Stream Worship</h1><p>Worship Together. Stream Anywhere.</p></header>
-<main>
-<div class="grid">
-<section class="card"><div class="label">PREVIEW</div><div class="screen" id="preview">Welcome to Worship</div></section>
-<section class="card"><div class="label live">PROGRAM / LIVE SCREEN</div><div class="screen" id="program">Welcome to Worship<div class="lower" id="lowerThird"></div></div>
-<button class="green" onclick="take()">TAKE TO LIVE</button>
-<button class="alt" onclick="fullscreenProgram()">Fullscreen</button></section>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head><body>
+
+<section id="website">
+<div class="icon">✝</div>
+<p class="small">STREAM WORSHIP<br>Live. Worship. Together.</p>
+<h1>Stream Worship</h1>
+<p>Worship anytime, anywhere. Get the app for live streams, music, devotionals and more.</p>
+<p>Worship Together Stream Anywhere</p>
+<div class="features">
+<span>▶ Live Worship Streams</span><span>🎵 Latest Songs & Playlists</span><span>📖 Daily Devotionals</span>
 </div>
-<section class="card"><h2>Slide Studio</h2>
-<textarea id="words" rows="5" placeholder="Type song words. Separate slides with ---"></textarea>
-<button onclick="makeSlides()">Make Slides</button>
-<button class="alt" onclick="moveSlide(-1)">Previous</button>
-<button class="alt" onclick="moveSlide(1)">Next</button>
-<p class="small" id="count">Slide 1 of 1</p></section>
-<section class="card"><h2>Scenes</h2>
-<button onclick="scene('Welcome to Worship','welcome')">Welcome</button>
-<button onclick="scene('Praise and Worship','praise')">Praise</button>
-<button onclick="scene('Prayer Time','prayer')">Prayer</button>
-<button onclick="scene('Offering','offering')">Offering</button>
-<button onclick="scene('Thank You','closing')">Closing</button></section>
-<section class="card"><h2>Lower Third</h2>
-<input id="lowerText" placeholder="Pastor name - Sermon title">
-<button onclick="showLower()">Show</button>
-<button class="alt" onclick="hideLower()">Hide</button></section>
-<section class="card"><h2>Bible Verse</h2>
-<input id="verseRef" placeholder="Psalm 100:1">
-<textarea id="verseText" rows="3" placeholder="Type verse text"></textarea>
-<button onclick="showVerse()">Send to Preview</button></section>
-<section class="card"><h2>Camera</h2>
-<video id="cam" autoplay playsinline muted></video>
-<button onclick="startCam()">Connect Camera</button>
-<button class="alt" onclick="stopCam()">Stop Camera</button>
-<p class="small" id="camStatus">Camera not connected</p></section>
-<section class="card"><h2>Go Live</h2>
-<select id="platform"><option>YouTube</option><option>Facebook</option><option>Custom RTMP</option></select>
-<input id="streamKey" type="password" placeholder="Stream key later">
-<button class="red" onclick="goLive()">GO LIVE</button>
-<p class="small" id="liveStatus">Not live yet</p></section>
+<button class="primary big" id="installBtn">⬇ DOWNLOAD APP</button>
+<button class="primary big" onclick="openApp()">INSTALL DOWNLOAD APP</button>
+<p>Available on iPhone & Android</p>
+<div class="installCard"><div class="icon smallIcon">✝</div><h3>Stream Worship</h3>
+<p>streamworship.live<br>Add to your Home Screen for quick access.</p>
+<button onclick="openApp()">Install</button><button>Cancel</button></div>
+<p>© 2025 Stream Worship</p>
+</section>
+
+<section id="app" class="hidden">
+<header>
+<div><b>StreamWorship</b><small>LIVE STUDIO</small></div>
+<div>● NDI<small>Connected • 4 Cameras</small></div>
+<div><h2>Live Control⌄</h2><small>Sunday Service — Main Sanctuary • Structure • Slides & Accounts</small></div>
+<div>Streaming to: <button>Facebook</button> Live Captions <b>ON</b> 🔔 ? Grace Media Admin</div>
+</header>
+<main>
+<aside class="left"><p>MODULE + ▦</p>
+<button onclick="showModule('slides')">▦ Slides<small>No slides yet</small></button>
+<button onclick="showModule('accounts')">👥 Accounts<small>Facebook & profiles ›</small></button>
+<button onclick="showModule('cameras')">📹 Cameras<small>NDI • 4 Cameras ● Connected ›</small></button>
+<button>🎚 Audio<small>Mixer & mics ›</small></button>
+<button onclick="toggleCaptions()">CC Captions<small>Live captions • EN ›</small></button>
+<button>📡 Outputs<small>Facebook • 1080p ›</small></button>
+<button>⚙ Settings<small>General & profiles ›</small></button>
+<div class="help">💡 Need help?<p>Add slides, connect your accounts and cameras to go live. ›</p></div>
+</aside>
+
+<section class="center">
+<p><b>STRUCTURE</b> / Slide Canvas ↩ ↪ •••</p>
+<div id="waiting">
+<h2>WAITING FOR DEVICES TO CONNECT</h2>
+<p>Found 4 of 6 cameras — waiting for the remaining devices to join.</p>
+<p>4 / 6 connected <progress value="4" max="6"></progress> Keep this screen open</p>
+<div class="cams">
+<div>CAMERA 1<br>● Connected • NDI<br>1920 x 1080 • 60fps ● LIVE</div>
+<div>CAMERA 2<br>● Connected • NDI<br>1920 x 1080 • 60fps ● LIVE</div>
+<div>CAMERA 4<br>● Connected • NDI<br>1920 x 1080 • 60fps ● LIVE</div>
+<div>CAMERA 5<br>● Connected • NDI<br>1920 x 1080 • 60fps ● LIVE</div>
+<div>CAMERA 5<br>Waiting<br>📹 Waiting for device...<br>No signal yet</div>
+<div>CAMERA 6<br>Waiting<br>📹 Waiting for device...<br>No signal yet</div>
+</div>
+<p>ⓘ Cameras appear automatically in join order. Make sure your devices are on the same network.</p>
+<button onclick="scanAgain()">⟳ SCAN AGAIN</button>
+<button class="primary" onclick="doneSetup()">✓ DONE</button>
+</div>
+
+<div id="canvas" class="hidden">
+<video id="camVideo" autoplay playsinline muted></video>
+<div id="slideText"><h2>Facebook Account Name</h2><p>🔗 Facebook Account Name ● linked</p></div>
+<div id="lowerThird"></div><div id="caption"></div>
+<button class="primary" onclick="createSlide()">+ CREATE SLIDE</button>
+<button onclick="startCam()">📹 CONNECT CAMERAS</button>
+<button onclick="doneSetup()">✓ DONE</button>
+<button id="liveBtn" onclick="goLive()">📡 GO LIVE</button>
+</div>
+<p>● Slide 1 of 0 &nbsp; 1080p60 • 16:9 • Black slide ready &nbsp; - 100% + ⛶</p>
+<div id="tools">
+<textarea id="words" placeholder="Song words, use --- next slide"></textarea>
+<button onclick="makeSlides()">Make Slides</button><button onclick="moveSlide(-1)">◀</button><button onclick="moveSlide(1)">▶</button>
+<input id="lowerText" placeholder="Pastor name"><button onclick="showLower()">Show Lower Third</button>
+<textarea id="verseText" placeholder="Bible verse"></textarea><input id="verseRef" placeholder="John 3:16">
+<button onclick="showVerse()">Show Verse</button>
+</div>
+</section>
+
+<aside class="right"><p>YOUR PROFILE</p>
+<div class="card"><h3>Facebook Account Name</h3><p>Grace Chapel • Live</p><p>● Connected <button>Manage ›</button></p></div>
+<p>LINKED ACCOUNT</p>
+<div class="card">Facebook<p>facebook.com/gracechapel ✓ Linked</p></div>
+<p>SETUP PROGRESS</p><progress value="1" max="3"></progress><p>1 of 3 complete</p>
+<p>☑ Facebook Account Name linked<br>☑ Create your first slide<br>☐ Connect cameras</p>
+<div class="card">🛡 Your Facebook profile will appear in the stream and comments.</div>
+<h3>People Joined Live: 128 viewers</h3><h3>COMMENT SECTION • Live</h3>
+<div id="comments"><p><b>Sarah M.</b> Amen! God bless you Pastor!</p></div>
+<input id="commentInput" placeholder="Write comment..."><button onclick="addComment()">Send</button>
+</aside>
 </main>
+</section>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
