@@ -6,92 +6,105 @@
 </head><body>
 
 <section id="website">
-<div class="icon">✝</div>
-<p class="small">STREAM WORSHIP<br>Live. Worship. Together.</p>
+<div class="appIcon">✝<span>)))</span></div>
 <h1>Stream Worship</h1>
-<p>Worship anytime, anywhere. Get the app for live streams, music, devotionals and more.</p>
 <p>Worship Together Stream Anywhere</p>
-<div class="features">
-<span>▶ Live Worship Streams</span><span>🎵 Latest Songs & Playlists</span><span>📖 Daily Devotionals</span>
-</div>
-<button class="primary big" id="installBtn">⬇ DOWNLOAD APP</button>
-<button class="primary big" onclick="openApp()">INSTALL DOWNLOAD APP</button>
-<p>Available on iPhone & Android</p>
-<div class="installCard"><div class="icon smallIcon">✝</div><h3>Stream Worship</h3>
-<p>streamworship.live<br>Add to your Home Screen for quick access.</p>
-<button onclick="openApp()">Install</button><button>Cancel</button></div>
-<p>© 2025 Stream Worship</p>
+<button class="installBtn" id="installBtn">⬇ INSTALL DOWNLOAD APP</button>
+<button class="openBtn" onclick="openApp()">OPEN APP</button>
+<p class="copy">© 2027 Stream Worship</p>
 </section>
 
 <section id="app" class="hidden">
 <header>
-<div><b>StreamWorship</b><small>LIVE STUDIO</small></div>
-<div>● NDI<small>Connected • 4 Cameras</small></div>
-<div><h2>Live Control⌄</h2><small>Sunday Service — Main Sanctuary • Structure • Slides & Accounts</small></div>
-<div>Streaming to: <button>Facebook</button> Live Captions <b>ON</b> 🔔 ? Grace Media Admin</div>
+<div class="brand"><div class="miniIcon">✝</div><div>StreamWorship<small>LIVE STUDIO</small></div></div>
+<div class="ndi">● NDI<small id="ndiStatus">Cameras Offline</small></div>
+<div class="service"><b>Sunday Service, Main Sanctuary⌄</b><small id="streamStats">1080p60 • 0 Mbps • 00:00:00</small></div>
+<div>Streaming to: <button>Facebook</button><button>YouTube</button><button>TikTok</button></div>
+<div>Live Captions <button id="ccBtn" onclick="toggleCaptions()">ON</button> 🔔 ?</div>
+<div class="admin">Grace Media<small>Admin</small></div>
 </header>
+
 <main>
-<aside class="left"><p>MODULE + ▦</p>
-<button onclick="showModule('slides')">▦ Slides<small>No slides yet</small></button>
-<button onclick="showModule('accounts')">👥 Accounts<small>Facebook & profiles ›</small></button>
-<button onclick="showModule('cameras')">📹 Cameras<small>NDI • 4 Cameras ● Connected ›</small></button>
-<button>🎚 Audio<small>Mixer & mics ›</small></button>
-<button onclick="toggleCaptions()">CC Captions<small>Live captions • EN ›</small></button>
-<button>📡 Outputs<small>Facebook • 1080p ›</small></button>
-<button>⚙ Settings<small>General & profiles ›</small></button>
-<div class="help">💡 Need help?<p>Add slides, connect your accounts and cameras to go live. ›</p></div>
+<aside class="left">
+<div class="panelTitle">SCENES / SOURCES <span>+ ▦</span></div>
+<div class="source active" onclick="selectSource('CAM 1 Pastor',this)"><div class="thumb cam1">✝</div><b>CAM 1</b> Pastor <em>PREVIEW</em></div>
+<div class="source" onclick="selectSource('CAM 2 Choir',this)"><div class="thumb cam2">🎤</div><b>CAM 2</b> Choir</div>
+<div class="source" onclick="selectSource('CAM 3 Wide',this)"><div class="thumb cam3">⛪</div><b>CAM 3</b> Wide</div>
+<div class="source" onclick="selectSource('CAM 4 Phone',this)"><div class="thumb cam4">📱</div><b>CAM 4</b> Phone</div>
+<div class="source lyricsSource" onclick="showLyrics()"><h3>Amazing Grace</h3><p>How sweet the sound<br>That saved a wretch like me</p><b>🎵 LYRICS</b></div>
+<div class="outputs"><h3>Outputs</h3>
+<p>🔵 Facebook • 1080p <span>●</span></p>
+<p>🔴 YouTube • 1080p <span>●</span></p>
+<p>⚫ TikTok • 720p <span>●</span></p>
+<a>View Analytics ›</a></div>
 </aside>
 
 <section class="center">
-<p><b>STRUCTURE</b> / Slide Canvas ↩ ↪ •••</p>
-<div id="waiting">
-<h2>WAITING FOR DEVICES TO CONNECT</h2>
-<p>Found 4 of 6 cameras — waiting for the remaining devices to join.</p>
-<p>4 / 6 connected <progress value="4" max="6"></progress> Keep this screen open</p>
-<div class="cams">
-<div>CAMERA 1<br>● Connected • NDI<br>1920 x 1080 • 60fps ● LIVE</div>
-<div>CAMERA 2<br>● Connected • NDI<br>1920 x 1080 • 60fps ● LIVE</div>
-<div>CAMERA 4<br>● Connected • NDI<br>1920 x 1080 • 60fps ● LIVE</div>
-<div>CAMERA 5<br>● Connected • NDI<br>1920 x 1080 • 60fps ● LIVE</div>
-<div>CAMERA 5<br>Waiting<br>📹 Waiting for device...<br>No signal yet</div>
-<div>CAMERA 6<br>Waiting<br>📹 Waiting for device...<br>No signal yet</div>
-</div>
-<p>ⓘ Cameras appear automatically in join order. Make sure your devices are on the same network.</p>
-<button onclick="scanAgain()">⟳ SCAN AGAIN</button>
-<button class="primary" onclick="doneSetup()">✓ DONE</button>
-</div>
-
-<div id="canvas" class="hidden">
+<div class="programBar"><span id="liveBadge">● LIVE NOW</span><b id="programName">CAM 1, Pastor</b><span>GRACE CHAPEL &nbsp; 1920 x 1080 ⛶</span></div>
+<div id="program">
 <video id="camVideo" autoplay playsinline muted></video>
-<div id="slideText"><h2>Facebook Account Name</h2><p>🔗 Facebook Account Name ● linked</p></div>
-<div id="lowerThird"></div><div id="caption"></div>
-<button class="primary" onclick="createSlide()">+ CREATE SLIDE</button>
-<button onclick="startCam()">📹 CONNECT CAMERAS</button>
-<button onclick="doneSetup()">✓ DONE</button>
-<button id="liveBtn" onclick="goLive()">📡 GO LIVE</button>
+<div id="noCam">
+<div class="noCamIcon">📹</div>
+<h2>No Camera Connected</h2>
+<p>Connect a camera to start your stream<br>Select a source from the left panel or connect via HDMI / NDI / RTMP</p>
+<button class="primary" onclick="startCam()">🔗 Connect Camera</button>
+<button onclick="addSource()">+ Add Source</button>
+<button onclick="deviceSetup()">⚙ Device Setup</button>
 </div>
-<p>● Slide 1 of 0 &nbsp; 1080p60 • 16:9 • Black slide ready &nbsp; - 100% + ⛶</p>
-<div id="tools">
-<textarea id="words" placeholder="Song words, use --- next slide"></textarea>
-<button onclick="makeSlides()">Make Slides</button><button onclick="moveSlide(-1)">◀</button><button onclick="moveSlide(1)">▶</button>
-<input id="lowerText" placeholder="Pastor name"><button onclick="showLower()">Show Lower Third</button>
-<textarea id="verseText" placeholder="Bible verse"></textarea><input id="verseRef" placeholder="John 3:16">
-<button onclick="showVerse()">Show Verse</button>
+<div id="slideText"></div>
+<div id="lowerThird"></div>
+<div id="caption">And so we come together today, not by chance, but by the grace of God. <b>CC EN</b></div>
+<div class="ticker">✝ Welcome to Grace Chapel • Sunday Service • Share the stream • God bless you all</div>
+</div>
+<div class="programFoot"><span>● PROGRAM</span><b id="programFootName">CAM 1, Pastor</b><span>1080p60</span><span id="clock">00:00:00</span></div>
+
+<div class="bottom">
+<div class="mixer"><h3>AUDIO MIXER</h3><div class="channels">
+<label>Pastor Mic<input type="range" value="75"><small>-6.2 dB M</small></label>
+<label>Choir<input type="range" value="65"><small>-9.8 dB</small></label>
+<label>Music<input type="range" value="55"><small>-12.4 dB</small></label>
+<label>Media<input type="range" value="40"><small>-∞ S</small></label>
+<label>MASTER<input type="range" value="80"><small>-5.1 dB S</small></label>
+</div></div>
+<div class="transition"><h3>TRANSITION</h3>
+<button onclick="setTransition('Cut')">⚡ CUT</button>
+<button class="primary" onclick="setTransition('Fade')">FADE</button>
+<p>0.5s <input type="range" value="50"></p><small id="nextScene">Next: CAM 2 Choir</small></div>
+<button id="liveBtn" onclick="goLive()">((•)) GO LIVE<small id="liveTime">ON AIR 00:00:00</small></button>
+<button id="recordBtn" onclick="record()">⏺ RECORD<small id="recordTime">00:00:00 • MP4</small></button>
+<div class="smallBtns"><button onclick="showPanel('settings')">⚙ Settings</button><button onclick="showPanel('more')">More</button></div>
 </div>
 </section>
 
-<aside class="right"><p>YOUR PROFILE</p>
-<div class="card"><h3>Facebook Account Name</h3><p>Grace Chapel • Live</p><p>● Connected <button>Manage ›</button></p></div>
-<p>LINKED ACCOUNT</p>
-<div class="card">Facebook<p>facebook.com/gracechapel ✓ Linked</p></div>
-<p>SETUP PROGRESS</p><progress value="1" max="3"></progress><p>1 of 3 complete</p>
-<p>☑ Facebook Account Name linked<br>☑ Create your first slide<br>☐ Connect cameras</p>
-<div class="card">🛡 Your Facebook profile will appear in the stream and comments.</div>
-<h3>People Joined Live: 128 viewers</h3><h3>COMMENT SECTION • Live</h3>
-<div id="comments"><p><b>Sarah M.</b> Amen! God bless you Pastor!</p></div>
-<input id="commentInput" placeholder="Write comment..."><button onclick="addComment()">Send</button>
+<aside class="right">
+<h3>YOUR PROFILES</h3>
+<div class="profile">🔵 <b>Facebook Profile Name</b><small>Grace Chapel • Live</small></div>
+<div class="profile">🟢 <b>WhatsApp Profile Name</b><small>Grace Chapel • Live</small></div>
+<p><b>People Joined Live: 128 viewers</b></p>
+<h3>COMMENT SECTION <span>● Live</span></h3>
+<div id="comments">
+<p><b>Sarah M.</b> Amen! God bless you Pastor!</p>
+<p><b>David K.</b> Thank you for this powerful word!</p>
+<p><b>Grace O.</b> Watching from London</p>
+<p><b>Emmanuel T.</b> This message is blessing me so much</p>
+</div>
+<input id="commentInput" placeholder="Owner view, comments appear here...">
+<button class="primary" onclick="addComment()">Send</button>
+
+<div class="structure"><h3>✦ Structure</h3><p>Decoration Effects & Features</p>
+<h4>EFFECTS</h4><button onclick="setEffect('Glow')">Glow</button><button onclick="setEffect('Particles')">Particles</button><button onclick="setEffect('Light Rays')">Light Rays</button><button onclick="setEffect('Confetti')">Confetti</button>
+<h4>TRANSITIONS</h4><button onclick="setTransition('Fade')">✓ Fade</button><button onclick="setTransition('Cut')">Cut</button><button onclick="setTransition('Slide')">Slide</button>
+<h4>FILTERS</h4><button onclick="setFilter('none')">Original</button><button onclick="setFilter('sepia(.6)')">Warm</button><button onclick="setFilter('saturate(2)')">Vivid</button><button onclick="setFilter('grayscale(1)')">Mono</button>
+<h4>LOWER THIRD</h4><input id="lowerText" placeholder="Pastor David Mwangi"><button onclick="showLower()">Show</button><button onclick="hideLower()">Hide</button>
+<h4>LYRICS / BIBLE</h4>
+<textarea id="words" placeholder="Song words, use --- next slide"></textarea>
+<button class="primary" onclick="makeSlides()">Make Slides</button><button onclick="moveSlide(-1)">◀</button><button onclick="moveSlide(1)">▶</button>
+<textarea id="verseText" placeholder="Bible verse"></textarea><input id="verseRef" placeholder="John 3:16">
+<button onclick="showVerse()">Show Verse</button>
+</div>
 </aside>
 </main>
+<div class="liveTicker"><b>LIVE TICKER</b> Today • Sunday Service • Welcome • Located in Lusaka <span>Lower Third: ON</span></div>
 </section>
 <script src="app.js"></script>
 </body></html>
