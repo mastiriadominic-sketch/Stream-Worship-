@@ -1,9 +1,25 @@
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:white;background:radial-gradient(circle at 20% 80%,#00c2a8,transparent 35%),radial-gradient(circle at 85% 90%,#7b2cff,transparent 40%),linear-gradient(135deg,#050018,#12002f 55%,#001b3a);min-height:100vh}
-main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative}
-.icon{width:128px;height:128px;display:grid;place-items:center;font-size:72px;border:3px solid #19e3d2;border-radius:30px;background:linear-gradient(135deg,#003b4d,#2b0066);box-shadow:0 0 35px #7b2cff}
-h1{font-size:clamp(38px,7vw,72px);margin:24px 0 8px}
-p{font-size:clamp(18px,3vw,28px);color:#b9c6ff;margin:0 0 34px}
-button{border:0;border-radius:999px;padding:18px 34px;font-size:18px;font-weight:700;color:white;background:linear-gradient(90deg,#00c2a8,#7b2cff);cursor:pointer;box-shadow:0 10px 30px #0008}
-button:active{transform:scale(.97)}
-@media(max-width:600px){.icon{width:112px;height:112px}button{width:92%;max-width:380px}}
+body{margin:0;font-family:Arial,sans-serif;background:#0f071c;color:#fff}
+header{padding:18px;text-align:center;background:linear-gradient(135deg,#4c1d95,#db2777)}
+h1{margin:0;font-size:32px}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:1100px;margin:auto;padding:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:#211136;border:1px solid #5b21b6;border-radius:16px;padding:14px;margin:12px 0}
+.label{font-size:13px;font-weight:bold;opacity:.85;margin-bottom:6px}
+.live{color:#fda4af}
+.screen{min-height:210px;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:28px;font-weight:bold;white-space:pre-line;position:relative;overflow:hidden;background:linear-gradient(135deg,#1e1b4b,#831843)}
+.screen.welcome{background:linear-gradient(135deg,#1e1b4b,#831843)}
+.screen.praise{background:linear-gradient(135deg,#065f46,#0ea5e9)}
+.screen.prayer{background:linear-gradient(135deg,#111827,#4c1d95)}
+.screen.offering{background:linear-gradient(135deg,#92400e,#db2777)}
+.screen.closing{background:linear-gradient(135deg,#831843,#f59e0b)}
+.lower{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(0,0,0,.7);padding:10px;border-radius:10px;font-size:18px;display:none}
+textarea,input,select{width:100%;padding:11px;margin:6px 0;border:0;border-radius:10px;font-size:16px}
+button{padding:11px 14px;margin:5px 3px;border:0;border-radius:10px;background:#db2777;color:#fff;font-weight:bold}
+button.alt{background:#4c1d95}
+button.green{background:#059669}
+button.red{background:#dc2626}
+video{width:100%;border-radius:12px;background:#000}
+.small{font-size:14px;opacity:.85}
